@@ -43,9 +43,17 @@ const limiter = rateLimit({
 app.use("/api/", limiter)
 
 // CORS configuration
+const allowedOrigins = [
+  "http://localhost:3000", 
+  "http://localhost:3001",
+  "http://localhost:5000",
+  `https://${process.env.REPLIT_DEV_DOMAIN}`,
+  `https://${process.env.REPLIT_DOMAINS}`
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:3001"],
+    origin: allowedOrigins,
     credentials: true,
   }),
 )
