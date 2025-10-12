@@ -40,3 +40,8 @@ externalPort = 80
 [[ports]]
 localPort = 46481
 externalPort = 3000
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["bash", "-c", "(cd server && node server.js) & npm run start"]
+build = ["bash", "-c", "npm install && cd server && npm install && cd .. && npm run build"]
