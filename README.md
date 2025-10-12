@@ -1,6 +1,14 @@
-# 🌾 Krishi Mitra - AI-Powered Multilingual Farming Advisor
+# 🌾 Kisan Mitra - AI-Powered Multilingual Farming Advisor
 
-A comprehensive full-stack farming advisor application built with Next.js, providing real-time weather updates, market rates, government scheme alerts, smart crop suggestions, and multilingual voice assistance.
+A comprehensive full-stack farming advisor application built with Next.js and Express, providing real-time weather updates, market rates, government scheme alerts, smart crop suggestions, and multilingual voice assistance.
+
+![Kisan Mitra Landing Page](public/images/indian_farmer_workin_f653f145.jpg)
+
+## 📸 Screenshots
+
+<div align="center">
+  <img src="public/images/modern_agriculture_t_34f09848.jpg" alt="Modern Agriculture Technology" width="800"/>
+</div>
 
 ## 🚀 Features
 
@@ -72,32 +80,53 @@ A comprehensive full-stack farming advisor application built with Next.js, provi
 
 ### Prerequisites
 - Node.js 18+ installed
-- npm or yarn package manager
+- npm package manager
+- MongoDB database (MongoDB Atlas or local)
 
-### Installation
+### Installation on Replit
+
+The application is optimized for Replit deployment:
+
+1. **Environment Setup**
+   - The app runs on port 5000 (frontend) and 3001 (backend)
+   - Both servers start automatically with `npm run dev`
+
+2. **Configure Secrets**
+   Add these secrets in Replit:
+   - `MONGODB_URI` - Your MongoDB connection string
+   - `JWT_SECRET` - Secret key for authentication
+
+3. **Database Setup**
+   For MongoDB Atlas:
+   - Whitelist IP: `0.0.0.0/0` in Network Access
+   - Or use Replit's built-in PostgreSQL database
+
+4. **Start the Application**
+   \`\`\`bash
+   npm run dev
+   \`\`\`
+
+### Local Installation
 
 1. **Clone the repository**
    \`\`\`bash
-   git clone https://github.com/your-username/krishi-mitra.git
-   cd krishi-mitra
+   git clone https://github.com/your-username/kisan-mitra.git
+   cd kisan-mitra
    \`\`\`
 
 2. **Install dependencies**
    \`\`\`bash
    npm install
-   # or
-   yarn install
+   cd server && npm install && cd ..
    \`\`\`
 
 3. **Run the development server**
    \`\`\`bash
    npm run dev
-   # or
-   yarn dev
    \`\`\`
 
 4. **Open your browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
+   Navigate to [http://localhost:5000](http://localhost:5000)
 
 ### Environment Variables (Optional)
 
