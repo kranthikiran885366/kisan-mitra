@@ -10,6 +10,9 @@ require("dotenv").config()
 
 const app = express()
 
+// Trust proxy - required for Replit and rate limiting
+app.set('trust proxy', true)
+
 // Import services
 const weatherService = require("./services/weatherService")
 const schemeService = require("./services/schemeService")
@@ -31,7 +34,7 @@ app.use(
 app.use(compression())
 app.use(morgan("combined"))
 
-// Rate limiting
+// Rate limiting with proper configuration for Replit
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 100, // limit each IP to 100 requests per windowMs
@@ -39,6 +42,12 @@ const limiter = rateLimit({
     success: false,
     message: "Too many requests from this IP, please try again later.",
   },
+  standardHeaders: true,
+  legacyHeaders: false,
+  // Use a combination of IP and forwarded IP for Replit environment
+  keyGenerator: (req) => {
+    return req.ip || req.headers['x-forwarded-for'] || req.connection.remoteAddress || 'unknown'
+  }
 })
 app.use("/api/", limiter)
 
