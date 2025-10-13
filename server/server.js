@@ -194,7 +194,7 @@ app.use("*", (req, res) => {
   })
 })
 
-const PORT = process.env.BACKEND_PORT || process.env.PORT || 3001
+const PORT = process.env.BACKEND_PORT || process.env.PORT || 3001 || 10000
 
 const server = app.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 Kisan Mitra Server running on port ${PORT}`)
