@@ -109,6 +109,7 @@ app.use("/api/whatsapp", require("./routes/whatsapp"))
 app.use("/api/upload", require("./routes/upload"))
 app.use("/api/assistant", require("./routes/assistant"))
 app.use("/api/ratings", require("./routes/ratings"))
+app.use("/api/consultations", require("./routes/consultations"))
  
 
 // Health check endpoint
